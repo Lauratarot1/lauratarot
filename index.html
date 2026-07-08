@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laura Tarot | Horóscopos y Guía Astral</title>
+    <style>
+        :root {
+            --bg-dark: #0a0b10;
+            --card-bg: #131520;
+            --text-main: #f3f4f6;
+            --text-muted: #a1a1aa;
+            --gold: #d4af37;
+            
+            /* Colores de los Elementos */
+            --fuego: #ff5757;
+            --tierra: #66bb6a;
+            --aire: #26c6da;
+            --agua: #42a5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(180deg, #181124 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 0.7rem;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Secciones por Elemento */
+        .element-section {
+            margin-bottom: 4rem;
+        }
+
+        .element-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid;
+            display: inline-block;
+        }
+
+        .fuego-title { color: var(--fuego); border-color: var(--fuego); }
+        .tierra-title { color: var(--tierra); border-color: var(--tierra); }
+        .aire-title { color: var(--aire); border-color: var(--aire); }
+        .agua-title { color: var(--agua); border-color: var(--agua); }
+
+        /* Cuadrícula de Signos */
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Tarjetas de los Signos */
+        .sign-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-top: 4px solid transparent;
+        }
+
+        .sign-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Bordes de color según elemento */
+        .card-fuego { border-top-color: var(--fuego); }
+        .card-tierra { border-top-color: var(--tierra); }
+        .card-aire { border-top-color: var(--aire); }
+        .card-agua { border-top-color: var(--agua); }
+
+        .sign-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .sign-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .sign-icon {
+            font-size: 2rem;
+        }
+
+        .mantra {
+            font-style: italic;
+            color: var(--gold);
+            background: rgba(214, 175, 87, 0.06);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            border-left: 2px solid var(--gold);
+        }
+
+        .prediction {
+            font-size: 1rem;
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+
+        .luck-stars {
+            color: #fbbf24;
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Sección de Contacto / Agenda */
+        .cta-section {
+            background: linear-gradient(135deg, #131520 0%, #1c132a 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 5rem auto 2rem auto;
+            max-width: 700px;
+        }
+
+        .cta-section h2 {
+            color: var(--gold);
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--gold);
+            color: #000;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 1.5rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #f3cb46;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ Laura Tarot ✨</h1>
+        <p>Tu guía cósmica y claridad celestial diaria</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 🔥 ELEMENTO FUEGO -->
+        <section class="element-section">
+            <h2 class="element-title fuego-title">🔥 Elemento Fuego</h2>
+            <div class="signs-grid">
+                
+                <div class="sign-card card-fuego">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Aries</h3>
+                        <span class="sign-icon">♈</span>
+                    </div>
+                    <div class="mantra">"Mi paz mental no es negociable."</div>
+                    <p class="prediction">Baja un cambio. No todo es una competencia ni todo tiene que pasar ya mismo. Escucha tu cuerpo.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-fuego">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Leo</h3>
+                        <span class="sign-icon">♌</span>
+                    </div>
+                    <div class="mantra">"Merezco todo lo bueno que me pasa."</div>
+                    <p class="prediction">Tu brillo está al máximo. Aprovecha esta semana para liderar ese proyecto o tener esa conversación importante.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-fuego">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Sagitario</h3>
+                        <span class="sign-icon">♐</span>
+                    </div>
+                    <div class="mantra">"Sigo mi propia brújula."</div>
+                    <p class="prediction">Tu intuición está afiladísima. Si sientes que un lugar o una persona ya no va contigo, es hora de moverte.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟🌟</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 🌿 ELEMENTO TIERRA -->
+        <section class="element-section">
+            <h2 class="element-title tierra-title">🌿 Elemento Tierra</h2>
+            <div class="signs-grid">
+                
+                <div class="sign-card card-tierra">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Tauro</h3>
+                        <span class="sign-icon">♉</span>
+                    </div>
+                    <div class="mantra">"Me abro a lo nuevo y confío."</div>
+                    <p class="prediction">Sal de tu zona de confort, aunque te dé pereza. Cosas increíbles pasan cuando cambias un poco la rutina.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-tierra">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Virgo</h3>
+                        <span class="sign-icon">♍</span>
+                    </div>
+                    <div class="mantra">"Confío en el proceso de la vida."</div>
+                    <p class="prediction">Suelta el control. No puedes planificar cada segundo de tu vida. Date permiso para improvisar y disfrutar.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-tierra">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Capricornio</h3>
+                        <span class="sign-icon">♑</span>
+                    </div>
+                    <div class="mantra">"Mi valor no depende de mi productividad."</div>
+                    <p class="prediction">El trabajo duro da frutos, pero el descanso también es parte del éxito. Regálate un respiro merecido.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 💨 ELEMENTO AIRE -->
+        <section class="element-section">
+            <h2 class="element-title aire-title">💨 Elemento Aire</h2>
+            <div class="signs-grid">
+                
+                <div class="sign-card card-aire">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Géminis</h3>
+                        <span class="sign-icon">♊</span>
+                    </div>
+                    <div class="mantra">"Fluyo con el presente."</div>
+                    <p class="prediction">Deja de sobrepensar las cosas. Escucha más a tu intuición y menos a los escenarios ficticios de tu cabeza.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-aire">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Libra</h3>
+                        <span class="sign-icon">♎</span>
+                    </div>
+                    <div class="mantra">"Merezco reciprocidad."</div>
+                    <p class="prediction">Busca el equilibrio entre lo que das y lo que recibes. No te vacíes intentando llenar los vacíos de otros.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-aire">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Acuario</h3>
+                        <span class="sign-icon">♒</span>
+                    </div>
+                    <div class="mantra">"Soy libre de ser fiel a mí mismo."</div>
+                    <p class="prediction">Conecta con tu lado más creativo. Tus ideas locas son las que hoy te van a abrir puertas inesperadas.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 💧 ELEMENTO AGUA -->
+        <section class="element-section">
+            <h2 class="element-title agua-title">💧 Elemento Agua</h2>
+            <div class="signs-grid">
+                
+                <div class="sign-card card-agua">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Cáncer</h3>
+                        <span class="sign-icon">♋</span>
+                    </div>
+                    <div class="mantra">"Mi energía es sagrada."</div>
+                    <p class="prediction">Momento de poner límites sanos. Decir "no" a los demás a veces es decirte un "sí" gigante a ti mismo.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-agua">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Escorpio</h3>
+                        <span class="sign-icon">♏</span>
+                    </div>
+                    <div class="mantra">"Me transformo y renazco."</div>
+                    <p class="prediction">Una etapa incómoda está terminando para dar paso a una gran transformación. Confía en tu resiliencia.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟</div>
+                </div>
+
+                <div class="sign-card card-agua">
+                    <div class="sign-header">
+                        <h3 class="sign-name">Piscis</h3>
+                        <span class="sign-icon">♓</span>
+                    </div>
+                    <div class="mantra">"Suelto, perdono y avanzo."</div>
+                    <p class="prediction">Limpieza emocional. Deja ir los rencores del pasado para hacer espacio a las bendiciones del presente.</p>
+                    <div class="luck-stars">Suerte: 🌟🌟🌟🌟</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 🔮 SECCIÓN CONECTA CON LAURA -->
+        <div class="cta-section">
+            <h2>🔮 ¿Buscas respuestas más profundas?</h2>
+            <p>Agenda una lectura personalizada de Tarot o Carta Natal conmigo. Analicemos juntos qué caminos tienen los astros preparados para ti.</p>
+            <a href="https://wa.me/+5491128973276" target="_blank" class="cta-button">Reservar una sesión privada</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Laura Tarot. Todos los derechos reservados. Hecho con ✨ e intuición.</p>
+    </footer>
+
+</body>
+</html>
